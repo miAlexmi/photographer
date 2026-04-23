@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Алексей Ковалёв | Пейзажный фотограф</title>
+    <!-- Подключаем Font Awesome для иконок (контакты) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Roboto', system-ui, -apple-system, sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+            line-height: 1.6;
+            padding: 0 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 0;
+        }
+
+        /* ----- ШАПКА ----- */
+        header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .logo {
+            font-size: 3rem;
+            font-weight: 300;
+            letter-spacing: 2px;
+            color: #0f172a;
+            margin-bottom: 10px;
+        }
+
+        .logo span {
+            font-weight: 700;
+            color: #3b82f6;
+        }
+
+        .tagline {
+            font-size: 1.2rem;
+            color: #64748b;
+            border-bottom: 1px solid #e2e8f0;
+            display: inline-block;
+            padding-bottom: 15px;
+        }
+
+        /* ----- ЗАГОЛОВКИ СЕКЦИЙ ----- */
+        .section-title {
+            font-size: 2.2rem;
+            font-weight: 400;
+            margin-bottom: 40px;
+            color: #0f172a;
+            position: relative;
+        }
+
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background: #3b82f6;
+            margin-top: 10px;
+        }
+
+        /* ----- ГАЛЕРЕЯ (3 колонки) ----- */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            margin-bottom: 60px;
+        }
+
+        .gallery-item {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.02);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(0, 0, 0, 0.02);
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 30px -12px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Заглушки для картинок (можно заменить на реальные img) */
+        .gallery-img {
+            width: 100%;
+            height: 260px;
+            background: linear-gradient(145deg, #e2e8f0, #cbd5e1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #475569;
+            font-size: 1.1rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: background 0.3s;
+        }
+
+        /* Разные оттенки для заглушек */
+        .gallery-item:nth-child(1) .gallery-img { background: linear-gradient(145deg, #dbeafe, #bfdbfe); }
+        .gallery-item:nth-child(2) .gallery-img { background: linear-gradient(145deg, #e0e7ff, #c7d2fe); }
+        .gallery-item:nth-child(3) .gallery-img { background: linear-gradient(145deg, #ede9fe, #ddd6fe); }
+        .gallery-item:nth-child(4) .gallery-img { background: linear-gradient(145deg, #fce7f3, #fbcfe8); }
+        .gallery-item:nth-child(5) .gallery-img { background: linear-gradient(145deg, #ffedd5, #fed7aa); }
+        .gallery-item:nth-child(6) .gallery-img { background: linear-gradient(145deg, #dcfce7, #bbf7d0); }
+
+        .gallery-caption {
+            padding: 18px 16px;
+            text-align: center;
+            font-weight: 500;
+            color: #334155;
+            background: white;
+        }
+
+        /* ----- БЛОК ЦЕН ----- */
+        .pricing {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+            margin-bottom: 60px;
+        }
+
+        .price-card {
+            background: white;
+            border-radius: 24px;
+            padding: 35px 25px;
+            flex: 1 1 250px;
+            max-width: 300px;
+            box-shadow: 0 20px 30px -10px rgba(0, 0, 0, 0.05);
+            text-align: center;
+            border: 1px solid #f1f5f9;
+            transition: transform 0.2s;
+        }
+
+        .price-card:hover {
+            transform: scale(1.02);
+            border-color: #3b82f6;
+        }
+
+        .price-card h3 {
+            font-size: 1.8rem;
+            font-weight: 500;
+            margin-bottom: 20px;
+            color: #0f172a;
+        }
+
+        .price {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #3b82f6;
+            margin-bottom: 20px;
+        }
+
+        .price small {
+            font-size: 1rem;
+            font-weight: 400;
+            color: #64748b;
+        }
+
+        .price-features {
+            list-style: none;
+            margin-bottom: 25px;
+        }
+
+        .price-features li {
+            padding: 8px 0;
+            border-bottom: 1px solid #f1f5f9;
+            color: #475569;
+        }
+
+        .price-features li:last-child {
+            border-bottom: none;
+        }
+
+        .btn {
+            display: inline-block;
+            background: white;
+            border: 1.5px solid #3b82f6;
+            color: #3b82f6;
+            font-weight: 600;
+            padding: 12px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: #3b82f6;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #2563eb;
+            border-color: #2563eb;
+        }
+
+        .btn-outline:hover {
+            background: #eff6ff;
+        }
+
+        /* ----- КОНТАКТЫ ----- */
+        .contact-section {
+            background: white;
+            border-radius: 30px;
+            padding: 45px 40px;
+            box-shadow: 0 25px 35px -12px rgba(0, 0, 0, 0.05);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid #eef2f6;
+        }
+
+        .contact-info h2 {
+            font-size: 2rem;
+            font-weight: 400;
+            margin-bottom: 15px;
+        }
+
+        .contact-details {
+            list-style: none;
+            margin-top: 20px;
+        }
+
+        .contact-details li {
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .contact-details i {
+            width: 24px;
+            color: #3b82f6;
+            font-size: 1.4rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 25px;
+            margin-top: 25px;
+        }
+
+        .social-links a {
+            color: #64748b;
+            font-size: 1.8rem;
+            transition: color 0.2s;
+        }
+
+        .social-links a:hover {
+            color: #3b82f6;
+        }
+
+        .contact-form {
+            flex: 1 1 350px;
+            max-width: 450px;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        .input-group input,
+        .input-group textarea {
+            width: 100%;
+            padding: 15px 20px;
+            border: 1px solid #e2e8f0;
+            border-radius: 50px;
+            font-size: 1rem;
+            background: #f8fafc;
+            transition: all 0.2s;
+        }
+
+        .input-group textarea {
+            border-radius: 30px;
+            resize: vertical;
+        }
+
+        .input-group input:focus,
+        .input-group textarea:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+            background: white;
+        }
+
+        /* ----- ФУТЕР ----- */
+        footer {
+            margin-top: 60px;
+            text-align: center;
+            color: #94a3b8;
+            font-size: 0.9rem;
+            padding: 20px 0;
+        }
+
+        /* ----- АДАПТИВНОСТЬ ----- */
+        @media (max-width: 768px) {
+            .gallery {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 15px;
+            }
+            .logo {
+                font-size: 2.4rem;
+            }
+            .contact-section {
+                flex-direction: column;
+                padding: 30px 20px;
+            }
+            .contact-form {
+                width: 100%;
+                margin-top: 30px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .gallery {
+                grid-template-columns: 1fr;
+            }
+            .pricing {
+                flex-direction: column;
+                align-items: center;
+            }
+            .price-card {
+                max-width: 100%;
+            }
+            .section-title {
+                font-size: 1.8rem;
+            }
+        }
+
+        /* Кнопка отправки формы (просто демо) */
+        .submit-btn {
+            background: #3b82f6;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            width: 100%;
+            transition: background 0.2s;
+        }
+
+        .submit-btn:hover {
+            background: #2563eb;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Шапка с именем -->
+        <header>
+            <div class="logo">Алексей <span>Ковалёв</span></div>
+            <div class="tagline">пейзажный фотограф • запечатлевая вечность</div>
+        </header>
+
+        <!-- Галерея (6 заглушек) -->
+        <h2 class="section-title">Избранные работы</h2>
+        <div class="gallery">
+            <div class="gallery-item">
+                <div class="gallery-img">Рассвет в горах</div>
+                <div class="gallery-caption">Алтай, 2024</div>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-img">Туманное утро</div>
+                <div class="gallery-caption">Карелия, 2023</div>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-img">Зимняя сказка</div>
+                <div class="gallery-caption">Байкал, 2024</div>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-img">Закат на Волге</div>
+                <div class="gallery-caption">Плёс, 2023</div>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-img">Долина гейзеров</div>
+                <div class="gallery-caption">Камчатка, 2025</div>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-img">Северное сияние</div>
+                <div class="gallery-caption">Мурманск, 2024</div>
+            </div>
+        </div>
+
+        <!-- Блок с ценами -->
+        <h2 class="section-title">Услуги и цены</h2>
+        <div class="pricing">
+            <div class="price-card">
+                <h3>Индивидуальная съёмка</h3>
+                <div class="price">12 000 ₽ <small>/ час</small></div>
+                <ul class="price-features">
+                    <li>Выезд на локацию</li>
+                    <li>От 30 обработанных фото</li>
+                    <li>Срок сдачи 5 дней</li>
+                </ul>
+                <a href="#" class="btn btn-outline" onclick="alert('Спасибо за интерес! Напишите мне в Telegram или WhatsApp.'); return false;">Записаться</a>
+            </div>
+            <div class="price-card">
+                <h3>Пакет «Пейзаж»</h3>
+                <div class="price">35 000 ₽ <small>/ день</small></div>
+                <ul class="price-features">
+                    <li>До 8 часов съёмки</li>
+                    <li>Все исходники + ретушь</li>
+                    <li>Печать 5 фото 30x40</li>
+                </ul>
+                <a href="#" class="btn btn-primary" onclick="alert('Отлично! Свяжусь с вами в ближайшее время.'); return false;">Выбрать</a>
+            </div>
+            <div class="price-card">
+                <h3>Коммерческая лицензия</h3>
+                <div class="price">от 8 000 ₽ <small>/ фото</small></div>
+                <ul class="price-features">
+                    <li>Использование в рекламе</li>
+                    <li>Полные права</li>
+                    <li>Срочная обработка</li>
+                </ul>
+                <a href="#" class="btn btn-outline" onclick="alert('Обсудим детали? Напишите на почту.'); return false;">Узнать</a>
+            </div>
+        </div>
+
+        <!-- Контакты -->
+        <h2 class="section-title">Связаться со мной</h2>
+        <div class="contact-section">
+            <div class="contact-info">
+                <h2>Алексей Ковалёв</h2>
+                <p style="color: #475569; margin-bottom: 5px;">Пейзажный фотограф</p>
+                <ul class="contact-details">
+                    <li><i class="fas fa-phone-alt"></i> +7 (999) 123-45-67</li>
+                    <li><i class="fas fa-envelope"></i> a.kovalev@photo.ru</li>
+                    <li><i class="fas fa-map-marker-alt"></i> Москва / Санкт-Петербург</li>
+                </ul>
+                <div class="social-links">
+                    <a href="#" target="_blank"><i class="fab fa-telegram"></i></a>
+                    <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+                    <a href="#" target="_blank"><i class="fab fa-vk"></i></a>
+                    <a href="#" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+            <div class="contact-form">
+                <form onsubmit="alert('Сообщение отправлено (демо). Я отвечу в ближайшее время!'); return false;">
+                    <div class="input-group">
+                        <input type="text" placeholder="Ваше имя" required>
+                    </div>
+                    <div class="input-group">
+                        <input type="email" placeholder="Email" required>
+                    </div>
+                    <div class="input-group">
+                        <textarea rows="3" placeholder="Сообщение..."></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">Отправить</button>
+                </form>
+            </div>
+        </div>
+
+        <footer>
+            © 2025 Алексей Ковалёв. Все права защищены. Сайт создан с помощью ИИ.
+        </footer>
+    </div>
+
+    <!-- Небольшой скрипт для демо-уведомлений -->
+    <script>
+        // Можно добавить любую интерактивность, но уже встроено в onclick
+        console.log('Сайт фотографа загружен!');
+    </script>
+</body>
+</html>
